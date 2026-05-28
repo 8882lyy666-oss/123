@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星空粒子交互 - 手势控制</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Canvas for particles -->
+    <canvas id="particleCanvas"></canvas>
+    
+    <!-- Video element for camera -->
+    <video id="cameraFeed" autoplay playsinline></video>
+    
+    <!-- Canvas for hand detection visualization -->
+    <canvas id="handCanvas"></canvas>
+    
+    <!-- UI Panel -->
+    <div class="ui-panel">
+        <div class="title">🌟 星空粒子交互系统</div>
+        
+        <div class="control-section">
+            <h3>摄像头控制</h3>
+            <button id="cameraToggle" class="btn btn-primary">启用摄像头</button>
+            <button id="mirrorToggle" class="btn btn-secondary">镜像翻转</button>
+        </div>
+        
+        <div class="control-section">
+            <h3>粒子效果</h3>
+            <div class="slider-group">
+                <label>粒子数量: <span id="countValue">500</span></label>
+                <input type="range" id="particleCount" min="100" max="2000" value="500" class="slider">
+            </div>
+            <div class="slider-group">
+                <label>粒子速度: <span id="speedValue">1.5</span></label>
+                <input type="range" id="particleSpeed" min="0.5" max="3" step="0.1" value="1.5" class="slider">
+            </div>
+            <div class="slider-group">
+                <label>连线距离: <span id="distanceValue">100</span></label>
+                <input type="range" id="connectionDistance" min="50" max="300" value="100" class="slider">
+            </div>
+        </div>
+        
+        <div class="control-section">
+            <h3>手势检测</h3>
+            <button id="gestureToggle" class="btn btn-primary">启用手势识别</button>
+            <div id="gestureInfo" class="info-box">等待手势...</div>
+        </div>
+        
+        <div class="control-section">
+            <h3>互动效果</h3>
+            <button id="attractToggle" class="btn btn-secondary">吸附效果</button>
+            <button id="repelToggle" class="btn btn-secondary">排斥效果</button>
+            <button id="resetBtn" class="btn btn-danger">重置效果</button>
+        </div>
+        
+        <div class="control-section">
+            <h3>信息面板</h3>
+            <div id="statsPanel" class="stats-box">
+                <div>FPS: <span id="fps">0</span></div>
+                <div>粒子数: <span id="particleNum">0</span></div>
+                <div>手势状态: <span id="gestureStatus">未检测</span></div>
+                <div>摄像头状态: <span id="cameraStatus">未启用</span></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="particle.js"></script>
+    <script src="hand-gesture.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
